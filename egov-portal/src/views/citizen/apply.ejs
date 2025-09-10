@@ -1,0 +1,23 @@
+<% layout('layouts/layout') %>
+<div class="row justify-content-center">
+  <div class="col-lg-8" data-aos="fade-up">
+    <div class="card shadow-lg">
+      <div class="card-body p-4">
+        <h3 class="mb-1"><%= service.name %></h3>
+        <p class="text-muted">Department: <%= service.department.name %> • Fee: $<%= service.fee %></p>
+        <form method="post" action="/citizen/apply" enctype="multipart/form-data">
+          <input type="hidden" name="serviceId" value="<%= service.id %>" />
+          <div class="mb-3">
+            <label>Details (why you apply, etc.)</label>
+            <textarea class="form-control" name="details" rows="4"></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Upload Documents (PDF/JPG)</label>
+            <input type="file" class="form-control" name="documents" multiple accept=".pdf,.jpg,.jpeg,.png" />
+          </div>
+          <button class="btn btn-primary">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

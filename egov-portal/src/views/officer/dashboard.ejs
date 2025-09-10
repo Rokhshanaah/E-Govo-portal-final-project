@@ -1,0 +1,23 @@
+<% layout('layouts/layout') %>
+<h3 class="mb-3" data-aos="fade-right">Officer Dashboard</h3>
+<div class="table-responsive" data-aos="fade-up">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Request ID</th><th>Citizen</th><th>Service</th><th>Status</th><th>Created</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% requests.forEach(r => { %>
+        <tr>
+          <td><code><%= r.id %></code></td>
+          <td><%= r.citizen.name %></td>
+          <td><%= r.service.name %></td>
+          <td><span class="badge bg-secondary"><%= r.status %></span></td>
+          <td><%= new Date(r.createdAt).toLocaleString() %></td>
+          <td><a class="btn btn-sm btn-primary" href="/officer/requests/<%= r.id %>">Review</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

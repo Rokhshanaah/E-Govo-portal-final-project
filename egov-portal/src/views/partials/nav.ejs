@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">E‑Gov</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <% if (user && user.role === 'CITIZEN') { %>
+          <li class="nav-item"><a class="nav-link" href="/citizen/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/citizen/requests">My Requests</a></li>
+        <% } %>
+        <% if (user && (user.role === 'OFFICER' || user.role === 'DEPT_HEAD')) { %>
+          <li class="nav-item"><a class="nav-link" href="/officer/dashboard">Officer</a></li>
+        <% } %>
+        <% if (user && user.role === 'ADMIN') { %>
+          <li class="nav-item"><a class="nav-link" href="/admin/dashboard">Admin</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/users">Users</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/reports">Reports</a></li>
+        <% } %>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <% if (user) { %>
+          <li class="nav-item me-2"><span class="navbar-text">Hi, <%= user.name %></span></li>
+          <li class="nav-item">
+            <form method="post" action="/auth/logout">
+              <button class="btn btn-outline-light btn-sm">Logout</button>
+            </form>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="/auth/login">Login</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

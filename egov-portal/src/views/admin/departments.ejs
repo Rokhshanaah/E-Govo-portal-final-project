@@ -1,0 +1,21 @@
+<% layout('layouts/layout') %>
+<div class="row">
+  <div class="col-lg-6" data-aos="fade-right">
+    <h4>Departments</h4>
+    <ul class="list-group">
+      <% departments.forEach(d => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <%= d.name %> <span class="text-muted small"><%= d.description || '' %></span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <div class="col-lg-6" data-aos="fade-left">
+    <h4>Add New</h4>
+    <form method="post">
+      <div class="mb-3"><label>Name</label><input name="name" class="form-control" required /></div>
+      <div class="mb-3"><label>Description</label><input name="description" class="form-control" /></div>
+      <button class="btn btn-primary">Create</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<% layout('layouts/layout') %>
+<div class="row">
+  <div class="col-lg-7" data-aos="fade-right">
+    <h4>Users</h4>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th></tr></thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td><td><%= u.departmentId || '-' %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-5" data-aos="fade-left">
+    <h4>Create Officer</h4>
+    <form method="post">
+      <div class="mb-2"><label>Name</label><input name="name" class="form-control" required /></div>
+      <div class="mb-2"><label>Email</label><input type="email" name="email" class="form-control" required /></div>
+      <div class="mb-2"><label>Password</label><input type="password" name="password" class="form-control" required /></div>
+      <div class="mb-2"><label>Department</label>
+        <select name="departmentId" class="form-select" required>
+          <% departments.forEach(d => { %>
+            <option value="<%= d.id %>"><%= d.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <button class="btn btn-primary">Create</button>
+    </form>
+  </div>
+</div>

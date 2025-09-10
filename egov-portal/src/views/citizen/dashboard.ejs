@@ -1,0 +1,56 @@
+<% layout('layouts/layout') %>
+<div class="row gy-4">
+  <div class="col-12">
+    <div class="p-4 rounded bg-primary text-white shadow-lg" data-aos="fade-up">
+      <h2 class="mb-1">Apply for a Service</h2>
+      <p class="mb-0">Select a service below to start your application.</p>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      <% services.forEach(s => { %>
+        <div class="col" data-aos="zoom-in">
+          <div class="card h-100 service-card">
+            <div class="card-body">
+              <h5 class="card-title"><%= s.name %></h5>
+              <p class="card-text small text-muted"><%= s.description || '' %></p>
+              <span class="badge bg-info">Dept: <%= s.department.name %></span>
+              <span class="badge bg-secondary ms-2">Fee: $<%= s.fee %></span>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <a href="/citizen/apply/<%= s.id %>" class="btn btn-outline-primary w-100">Apply</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm" data-aos="fade-left">
+      <div class="card-body">
+        <h5 class="mb-3">Recent Requests</h5>
+        <ul class="list-group small">
+          <% myRequests.slice(0,5).forEach(r => { %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold"><%= r.service.name %></div>
+                <div class="text-muted">Status: <%= r.status %></div>
+              </div>
+              <a href="/payments/fake/<%= r.id %>/success" class="btn btn-sm btn-outline-success">Fake Pay</a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+    <div class="card mt-3 shadow-sm" data-aos="fade-left">
+      <div class="card-body">
+        <h5 class="mb-3">Notifications</h5>
+        <ul class="list-group small">
+          <% notifications.forEach(n => { %>
+            <li class="list-group-item"><%= n.message %></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

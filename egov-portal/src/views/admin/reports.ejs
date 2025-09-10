@@ -1,0 +1,18 @@
+<% layout('layouts/layout') %>
+<h4 data-aos="fade-right">Reports & Statistics</h4>
+<div class="table-responsive" data-aos="fade-up">
+  <table class="table table-bordered">
+    <thead><tr><th>Department</th><th>Total</th><th>Approved</th><th>Rejected</th><th>Fees Collected</th></tr></thead>
+    <tbody>
+      <% report.forEach(r => { %>
+        <tr>
+          <td><%= r.dept.name %></td>
+          <td><%= r.total %></td>
+          <td><%= r.approved %></td>
+          <td><%= r.rejected %></td>
+          <td>$<%= r.fees %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

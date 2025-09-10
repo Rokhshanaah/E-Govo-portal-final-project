@@ -1,0 +1,6 @@
+export const ROLES = {
+  CITIZEN: 'CITIZEN',
+  OFFICER: 'OFFICER',
+  DEPT_HEAD: 'DEPT_HEAD',
+  ADMIN: 'ADMIN'
+};

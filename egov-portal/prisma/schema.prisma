@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CITIZEN
+  OFFICER
+  DEPT_HEAD
+  ADMIN
+}
+
+enum RequestStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  password    String
+  name        String
+  nationalId  String?  @unique
+  dateOfBirth DateTime?
+  contactInfo String?
+  role        Role     @default(CITIZEN)
+  department  Department? @relation(fields: [departmentId], references: [id])
+  departmentId String?
+  createdAt   DateTime @default(now())
+  requests    Request[]
+  notifications Notification[]
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  services    Service[]
+  users       User[]
+  requests    Request[]
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  fee          Decimal  @default(0)
+  department   Department @relation(fields: [departmentId], references: [id])
+  departmentId String
+  createdAt    DateTime @default(now())
+  requests     Request[]
+}
+
+model Request {
+  id           String   @id @default(cuid())
+  citizen      User     @relation(fields: [citizenId], references: [id])
+  citizenId    String
+  service      Service  @relation(fields: [serviceId], references: [id])
+  serviceId    String
+  department   Department @relation(fields: [departmentId], references: [id])
+  departmentId String
+  status       RequestStatus @default(SUBMITTED)
+  details      String?
+  feeSnapshot  Decimal  @default(0)
+  paid         Boolean  @default(false)
+  paidAt       DateTime?
+  paymentRef   String?
+  createdAt    DateTime @default(now())
+  documents    Document[]
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  request      Request  @relation(fields: [requestId], references: [id])
+  requestId    String
+  filename     String
+  originalname String
+  mimetype     String
+  path         String
+  uploadedAt   DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

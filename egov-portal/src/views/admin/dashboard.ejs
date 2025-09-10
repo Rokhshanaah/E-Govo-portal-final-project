@@ -1,0 +1,8 @@
+<% layout('layouts/layout') %>
+<div class="row gy-3">
+  <div class="col-md-3" data-aos="zoom-in"><div class="card stat"><div class="card-body"><h6>Departments</h6><div class="display-6"><%= stats.deptCount %></div></div></div></div>
+  <div class="col-md-3" data-aos="zoom-in"><div class="card stat"><div class="card-body"><h6>Services</h6><div class="display-6"><%= stats.serviceCount %></div></div></div></div>
+  <div class="col-md-3" data-aos="zoom-in"><div class="card stat"><div class="card-body"><h6>Requests</h6><div class="display-6"><%= stats.reqCount %></div></div></div></div>
+  <div class="col-md-3" data-aos="zoom-in"><div class="card stat"><div class="card-body"><h6>Approved</h6><div class="display-6"><%= stats.approvedCount %></div></div></div></div>
+</div>
+<div class="alert alert-info mt-3" data-aos="fade-up">Total fees collected: <strong>$<%= stats.totalFees %></strong></div>

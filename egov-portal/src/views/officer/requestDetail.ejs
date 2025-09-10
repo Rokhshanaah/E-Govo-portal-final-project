@@ -1,0 +1,40 @@
+<% layout('layouts/layout') %>
+<div class="row" data-aos="fade-up">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4>Request <code><%= r.id %></code></h4>
+        <p class="text-muted">Citizen: <strong><%= r.citizen.name %></strong> • Service: <%= r.service.name %></p>
+        <p><strong>Details:</strong> <%= r.details || '—' %></p>
+        <p><strong>Status:</strong> <span class="badge bg-info"><%= r.status %></span></p>
+        <p><strong>Fee:</strong> $<%= r.feeSnapshot %> • <strong>Paid:</strong> <%= r.paid ? 'Yes' : 'No' %></p>
+      </div>
+    </div>
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h5>Documents</h5>
+        <ul class="list-group">
+          <% r.documents.forEach(d => { %>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><i class="bi bi-file-earmark-text me-2"></i><%= d.originalname %></span>
+              <a class="btn btn-sm btn-outline-secondary" href="/uploads/<%= d.filename %>" target="_blank">View</a>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Take Action</h5>
+        <form class="d-flex gap-2" method="post" action="/officer/requests/<%= r.id %>/status">
+          <input type="hidden" name="_method" value="post">
+          <button name="action" value="review" class="btn btn-warning">Under Review</button>
+          <button name="action" value="approve" class="btn btn-success">Approve</button>
+          <button name="action" value="reject" class="btn btn-danger">Reject</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

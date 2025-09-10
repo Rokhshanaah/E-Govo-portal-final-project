@@ -1,0 +1,1 @@
+console.log('E-Gov portal loaded');

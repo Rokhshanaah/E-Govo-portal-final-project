@@ -1,0 +1,29 @@
+<% layout('layouts/layout') %>
+<div class="row justify-content-center" data-aos="fade-up">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-lg">
+      <div class="card-body p-4">
+        <h3 class="mb-3 text-center">Citizen Registration</h3>
+        <form method="post" action="/auth/register">
+          <div class="mb-3">
+            <label>Full Name</label>
+            <input class="form-control" name="name" required />
+          </div>
+          <div class="mb-3">
+            <label>National ID</label>
+            <input class="form-control" name="nationalId" />
+          </div>
+          <div class="mb-3">
+            <label>Email</label>
+            <input type="email" class="form-control" name="email" required />
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" name="password" required />
+          </div>
+          <button class="btn btn-success w-100">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
